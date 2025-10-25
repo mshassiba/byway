@@ -4,6 +4,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import Navbar from '@/features/Navbar';
 import Slider from '@/features/Slider';
 import Statistics from '@/features/Statistics';
+import TopCategories from '@/features/TopCategories';
 
 export default function Welcome({
     canRegister = true,
@@ -24,6 +25,7 @@ export default function Welcome({
             <Navbar />
             <Slider />
             <Statistics />
+            <TopCategories />
 
             {/* <div className="flex min-h-screen flex-col items-center bg-[#FDFDFC] p-6 text-[#1b1b18] lg:justify-center lg:p-8 dark:bg-[#0a0a0a]">
                 <header className="mb-6 w-full max-w-[335px] text-sm not-has-[nav]:hidden lg:max-w-4xl">
