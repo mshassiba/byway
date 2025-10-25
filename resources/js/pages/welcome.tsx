@@ -6,22 +6,24 @@ import BywayLogo from '@/assets/logo.svg';
 import { Search, ShoppingCart } from 'lucide-react'; // or replace with your own SVG
 
 function RegisterButton() {
-    return (
-        <button className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md bg-neutral-950 px-6 font-medium text-neutral-200 transition active:scale-110">
-            <span className="relative z-10">Hover & Click</span>
-            <div className="absolute inset-0 flex h-full w-full [transform:skew(-12deg)_translateX(-100%)] justify-center transition-transform duration-1000 group-hover:[transform:skew(-12deg)_translateX(100%)]">
-                <div className="relative h-full w-8 bg-white/20"></div>
-            </div>
-        </button>
-    );
+  return (
+    <button className="group relative inline-flex h-12 items-center justify-center overflow-hidden px-4 font-medium text-neutral-200 transition active:scale-110 bg-[#334155]">
+      <span className="relative z-10">Register</span>
+
+      {/* Hover sliding effect */}
+      <div className="absolute inset-0 flex h-full w-full [transform:skew(-12deg)_translateX(-100%)] justify-center transition-transform duration-1000 group-hover:[transform:skew(-12deg)_translateX(100%)]">
+        <div className="relative h-full w-6 bg-white/20"></div>
+      </div>
+    </button>
+  );
 }
 
 function LoginButton() {
-    return (
-        <button className="relative h-12 overflow-hidden rounded-md border border-neutral-200 bg-transparent px-6 text-neutral-950 before:absolute before:bottom-0 before:left-0 before:block before:h-full before:w-full before:-translate-x-full before:bg-neutral-100 before:transition-transform hover:before:translate-x-0">
-            <span className="relative">Hover me</span>
-        </button>
-    );
+  return (
+    <button className="relative h-12 overflow-hidden border border-[#334155] bg-transparent px-6 text-[#334155] before:absolute before:bottom-0 before:left-0 before:block before:h-full before:w-full before:-translate-x-full before:bg-[#334155]/20 before:transition-transform hover:before:translate-x-0 transition">
+      <span className="relative">Login</span>
+    </button>
+  );
 }
 
 function ShoppingCartButton() {
