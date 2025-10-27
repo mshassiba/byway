@@ -50,9 +50,9 @@ function SearchInput() {
     );
 }
 
-function Navbar() {
+function Navbar({ className }: { className?: string }) {
     return (
-        <header className="w-full bg-white px-6 py-3">
+        <header className={`w-full bg-white px-6 py-3 ${className || ''}`}>
             <div className="mx-auto flex max-w-7xl items-center justify-between space-x-4">
                 {/* Left: Logo + Name */}
                 <div className="flex items-center space-x-2">
