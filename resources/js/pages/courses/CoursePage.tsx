@@ -43,7 +43,7 @@ function CourseIntroduction({
 }: CoursePageProps) {
     return (
         <div className="w-full bg-gray-100 py-10">
-            <div className="mx-auto max-w-7xl px-6">
+            <div className="max-w-7xl px-6">
                 {/* Breadcrumb */}
                 <nav className="mb-2 text-sm text-gray-500">
                     Home / Courses / {title}
@@ -462,13 +462,13 @@ function CourseInfo() {
             </div>
 
             {/* Sections */}
-            <div ref={descriptionRef} className="mb-10 border-b-1">
+            <div ref={descriptionRef} className="mb-10 border-b-1 md:w-3/4">
                 <CourseDescription />
             </div>
-            <div ref={instructorRef} className="mb-10 border-b-1">
+            <div ref={instructorRef} className="mb-10 border-b-1 md:w-3/4">
                 <InstructorInfo instructorPorfolioImage="/assets/course_page_portfolio_image_2.png" />
             </div>
-            <div ref={syllabusRef} className="mb-10 border-b-1">
+            <div ref={syllabusRef} className="mb-10 border-b-1 md:w-3/4">
                 <CourseSyllabus />
             </div>
             <div ref={reviewsRef} className="mb-10 border-b-0">
