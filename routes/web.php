@@ -16,4 +16,8 @@ Route::get('/courses', function () {
     return Inertia::render('courses/CoursesListing');
 })->name('courses.listing');
 
+Route::get('/course-page', function () {
+    return Inertia::render('courses/CoursePage');
+})->name('courses.page');
+
 require __DIR__.'/settings.php';
