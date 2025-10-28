@@ -12,4 +12,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('dashboard');
 });
 
+Route::get('/courses', function () {
+    return Inertia::render('courses/CoursesListing');
+})->name('courses.listing');
+
 require __DIR__.'/settings.php';

@@ -1,5 +1,5 @@
 import { instructors } from '@/data/topInstructors';
-
+import { cn } from '@/lib/utils'; 
 
 // Instructor Card
 const InstructorCard = ({
@@ -68,9 +68,13 @@ const InstructorCard = ({
   );
 };
 
-function TopInstructors() {
+interface TopInstructorsProps {
+  className?: string;
+}
+
+function TopInstructors({ className }: TopInstructorsProps) {
   return (
-    <div className="bg-white px-6 py-10">
+    <div className={cn('bg-white px-6 py-10', className)}>
       {/* Header section */}
       <div className="mx-auto max-w-6xl mb-6 flex items-center justify-between">
         <h6 className="text-xl font-semibold text-gray-800">Top Instructors</h6>

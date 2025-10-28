@@ -1,6 +1,6 @@
 import { courses } from '@/data/topCourses';
 
-export const Rating = ({ rating, reviews }: {rating: number, reviews: number}) => {
+export const Rating = ({ rating, reviews, hideReviewsCount }: {rating: number, reviews: number, hideReviewsCount: boolean}) => {
   return (
     <div className="flex items-center mt-2">
       {/* Rating Stars */}
@@ -24,7 +24,7 @@ export const Rating = ({ rating, reviews }: {rating: number, reviews: number}) =
       </div>
 
       {/* Rating Count */}
-      <p className="ml-2 text-sm text-gray-500">({reviews} ratings)</p>
+      { !hideReviewsCount && <p className="ml-2 text-sm text-gray-500">({reviews} ratings)</p>}
     </div>
   );
 };
@@ -69,7 +69,7 @@ export const CourseCard = ({
       <p className="text-sm text-gray-500 mt-1">By {author}</p>
 
       {/* Rating Component */}
-      <Rating rating={rating} reviews={reviews} />
+      <Rating rating={rating} reviews={reviews} hideReviewsCount={false} />
 
       {/* Course Details */}
       <p className="text-sm text-gray-600 mt-3">{hours} Total Hours. {lectures} Lectures. {level}</p>
