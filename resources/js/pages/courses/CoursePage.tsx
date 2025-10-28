@@ -15,7 +15,6 @@ import {
     AccordionTrigger,
 } from '@/components/ui/accordion';
 import { syllabus } from '@/data/courseSyllabus';
-import { ChevronDown } from 'lucide-react';
 
 interface CoursePageProps {
     title: string;
@@ -174,36 +173,51 @@ export function InstructorInfo({
 
 export function CourseSyllabus() {
     return (
-        <Accordion type="single" collapsible className="w-full space-y-2">
-            {syllabus.map((chapter, idx) => (
-                <AccordionItem key={idx} value={`chapter-${idx}`}>
-                    <AccordionTrigger className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                            <ChevronDown className="h-4 w-4" />
-                            <span className="font-semibold">
-                                {chapter.chapterName}
-                            </span>
-                        </div>
-                        <div className="flex items-center gap-2 text-sm text-gray-500">
-                            <span>{chapter.totalLessons} Lessons</span>
-                            <Dot className="h-2 w-2" />
-                            <span>{chapter.totalHours} Hours</span>
-                        </div>
-                    </AccordionTrigger>
-                    <AccordionContent className="space-y-1 pt-2 pb-2 pl-6">
-                        {chapter.lessons.map((lesson, lidx) => (
-                            <div
-                                key={lidx}
-                                className="flex justify-between text-sm text-gray-700"
-                            >
-                                <span>{lesson.lessonName}</span>
-                                <span>{lesson.duration}</span>
+        <>
+            <h2 className="mb-4 text-2xl font-bold">Syllabus</h2>
+            <Accordion
+                type="single"
+                collapsible
+                className="w-full space-y-2 divide-y divide-gray-200 rounded-md border px-4"
+            >
+                {syllabus.map((chapter, idx) => (
+                    <AccordionItem key={idx} value={`chapter-${idx}`}>
+                        <AccordionTrigger className="flex items-center justify-between">
+                            {/* Left side: arrow + chapter title */}
+                            <div className="flex items-center gap-2">
+                                {/* <ChevronDown
+                className="h-4 w-4 transition-transform duration-200 accordion-chevron"
+              /> */}
+                                <span className="font-semibold">
+                                    {chapter.chapterName}
+                                </span>
                             </div>
-                        ))}
-                    </AccordionContent>
-                </AccordionItem>
-            ))}
-        </Accordion>
+
+                            {/* Right side: total lessons & hours */}
+                            <div className="ml-auto flex items-center gap-2 text-sm text-gray-500">
+                                <span>{chapter.totalLessons} Lessons</span>
+                                <Dot className="h-2 w-2" />
+                                <span>{chapter.totalHours} Hours</span>
+                            </div>
+                        </AccordionTrigger>
+
+                        <AccordionContent className="space-y-2 pt-2 pb-2 pl-6">
+                            {chapter.lessons.map((lesson, lidx) => (
+                                <div
+                                    key={lidx}
+                                    className="flex justify-between text-sm text-gray-700"
+                                >
+                                    <span className="underline">
+                                        {lesson.lessonName}
+                                    </span>
+                                    <span>{lesson.duration}</span>
+                                </div>
+                            ))}
+                        </AccordionContent>
+                    </AccordionItem>
+                ))}
+            </Accordion>
+        </>
     );
 }
 
