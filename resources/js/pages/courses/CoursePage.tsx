@@ -1,7 +1,14 @@
 import React, { useRef, useState } from 'react';
 
 import { Rating } from '@/features/TopCourses';
-import { Award, Dot, Globe, GraduationCap, Play } from 'lucide-react';
+import {
+    Award,
+    ChevronRight,
+    Dot,
+    Globe,
+    GraduationCap,
+    Play,
+} from 'lucide-react';
 
 import { course } from '@/data/coursePage';
 import Footer from '@/features/Footer';
@@ -18,6 +25,12 @@ import { syllabus } from '@/data/courseSyllabus';
 
 import { reviewsData } from '@/data/reviews';
 
+import FacebookIcon from '@/assets/facebook.svg';
+import GithubIcon from '@/assets/github.svg';
+import GoogleIcon from '@/assets/google.svg';
+import MicrosoftIcon from '@/assets/microsoft-icon.svg';
+import TwitterIcon from '@/assets/twitter-stroke-12.svg';
+
 interface CoursePageProps {
     title: string;
     description: string;
@@ -28,9 +41,13 @@ interface CoursePageProps {
     level: string;
     portfolioName: string;
     languages: string[];
+    courseImage: string;
+    price: number;
+    oldPrice?: number;
+    discount?: string;
 }
 
-function CourseIntroduction({
+export function CourseIntroduction({
     title,
     description,
     rating,
@@ -40,56 +57,137 @@ function CourseIntroduction({
     level,
     portfolioName,
     languages,
+    courseImage,
+    price,
+    oldPrice,
+    discount,
 }: CoursePageProps) {
+    const socialIcons = [
+        { icon: FacebookIcon, alt: 'Facebook' },
+        { icon: GithubIcon, alt: 'Github' },
+        { icon: GoogleIcon, alt: 'Google' },
+        { icon: TwitterIcon, alt: 'Twitter' },
+        { icon: MicrosoftIcon, alt: 'Microsoft' },
+    ];
+
     return (
-        <div className="w-full bg-gray-100 py-10">
-            <div className="max-w-7xl px-6">
-                {/* Breadcrumb */}
-                <nav className="mb-2 text-sm text-gray-500">
-                    Home / Courses / {title}
-                </nav>
+        <div className="relative w-full bg-gray-100 pb-40 pt-10">
+            <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 lg:flex-row">
+                {/* Left Content */}
+                <div className="flex-1">
+                    {/* Breadcrumb */}
+                    <nav className="mb-2 text-sm text-gray-500">
+                        Home
+                        <ChevronRight className="mx-1 inline text-black" />
+                        Courses
+                        <ChevronRight className="mx-1 inline text-black" />
+                        {title}
+                    </nav>
 
-                {/* Title */}
-                <h1 className="mb-4 text-3xl font-bold text-black">{title}</h1>
+                    {/* Title */}
+                    <h1 className="mb-4 text-3xl font-bold text-black">
+                        {title}
+                    </h1>
 
-                {/* Description */}
-                <p className="mb-4 text-gray-700">{description}</p>
+                    {/* Description */}
+                    <p className="mb-6 text-gray-700">{description}</p>
 
-                {/* Rating and Stats */}
-                <div className="mb-6 flex flex-wrap items-center gap-4 text-sm text-gray-600">
-                    <div className="flex items-center gap-2">
+                    {/* Rating and Stats */}
+                    <div className="mb-6 flex flex-wrap items-center gap-4 text-sm text-gray-600">
                         <Rating rating={rating} reviews={reviews} />
+                        <div>{hours} Hours</div>
+                        <div>{lectures} Lectures</div>
+                        <div>{level}</div>
                     </div>
-                    <div>{hours} Hours</div>
-                    <div>{lectures} Lectures</div>
-                    <div>{level}</div>
+
+                    {/* Portfolio / Author */}
+                    <div className="flex flex-wrap items-center gap-4 text-sm text-gray-700">
+                        <div className="flex items-center gap-1">
+                            <span className="cursor-pointer text-blue-600">
+                                {portfolioName}
+                            </span>
+                            <Globe className="h-4 w-4 text-blue-600" />
+                        </div>
+
+                        {/* Languages */}
+                        <div className="flex items-center gap-2">
+                            {languages.map((lang) => (
+                                <span
+                                    key={lang}
+                                    className="rounded-md bg-white px-2 py-1 text-xs text-gray-800"
+                                >
+                                    {lang}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
                 </div>
 
-                {/* Portfolio / Author */}
-                <div className="flex flex-wrap items-center gap-4 text-sm text-gray-700">
-                    <div className="flex items-center gap-1">
-                        <span className="cursor-pointer text-blue-600">
-                            {portfolioName}
-                        </span>
-                        <Globe className="h-4 w-4 text-blue-600" />
-                    </div>
+                {/* Right Card */}
+                <div className="relative w-full flex-shrink-0 lg:w-96">
+                    <div className="absolute top-full mt-[-14rem] w-full">
+                        <div className="flex flex-col gap-4 rounded-md border bg-white p-4 shadow-xl">
+                            {/* Course Image */}
+                            <img
+                                src={courseImage}
+                                alt={title}
+                                className="h-48 w-full rounded-md object-cover"
+                            />
 
-                    {/* Languages */}
-                    <div className="flex items-center gap-2">
-                        {languages.map((lang) => (
-                            <span
-                                key={lang}
-                                className="rounded-md bg-white px-2 py-1 text-xs text-gray-800"
-                            >
-                                {lang}
-                            </span>
-                        ))}
+                            {/* Price Section */}
+                            <div className="flex items-baseline gap-2">
+                                <span className="text-xl font-bold text-black">
+                                    ${price}
+                                </span>
+                                {oldPrice && (
+                                    <span className="text-gray-400 line-through">
+                                        ${oldPrice}
+                                    </span>
+                                )}
+                                {discount && (
+                                    <span className="font-semibold text-green-600">
+                                        {discount}% Off
+                                    </span>
+                                )}
+                            </div>
+
+                            {/* Buttons */}
+                            <div className="flex flex-col gap-2">
+                                <button className="w-full rounded-md bg-black py-2 text-white">
+                                    Buy Now
+                                </button>
+                                <button className="w-full rounded-md border border-black bg-white py-2 text-black">
+                                    Add to Cart
+                                </button>
+                            </div>
+
+                            {/* Share Section */}
+                            <div className="mt-4 flex flex-col gap-2 border-t pt-4">
+                                <span className="font-bold text-black">Share</span>
+                                <div className="mt-2 flex space-x-3">
+                                    {socialIcons.map((item, index) => (
+                                        <div
+                                            key={index}
+                                            className="flex h-10 w-10 items-center justify-center rounded-full bg-white transition hover:bg-gray-200"
+                                        >
+                                            <img
+                                                src={item.icon}
+                                                alt={item.alt}
+                                                className="h-5 w-5"
+                                            />
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     );
 }
+
+
 
 function CourseDescription() {
     return (
@@ -290,7 +388,7 @@ export function Reviews() {
     const { ratingSummary, reviews } = reviewsData;
 
     return (
-        <div className="mt-6 mb-none flex flex-col gap-6 md:flex-row">
+        <div className="mb-none mt-6 flex flex-col gap-6 md:flex-row">
             {/* Left: Rating summary 1/4 */}
             <div className="w-full rounded-md bg-white p-4 md:w-1/4">
                 <div className="mb-2 flex items-center gap-2">
@@ -462,13 +560,13 @@ function CourseInfo() {
             </div>
 
             {/* Sections */}
-            <div ref={descriptionRef} className="mb-10 border-b-1 md:w-3/4">
+            <div ref={descriptionRef} className="mb-10 border-b-1 md:w-4/7">
                 <CourseDescription />
             </div>
-            <div ref={instructorRef} className="mb-10 border-b-1 md:w-3/4">
+            <div ref={instructorRef} className="mb-10 border-b-1 md:w-4/7">
                 <InstructorInfo instructorPorfolioImage="/assets/course_page_portfolio_image_2.png" />
             </div>
-            <div ref={syllabusRef} className="mb-10 border-b-1 md:w-3/4">
+            <div ref={syllabusRef} className="mb-10 border-b-1 md:w-4/7">
                 <CourseSyllabus />
             </div>
             <div ref={reviewsRef} className="mb-10 border-b-0">

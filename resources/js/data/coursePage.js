@@ -8,5 +8,8 @@ export const course = {
     level: "All Levels",
     portfolioName: "Ronald Richards",
     languages: ["English", "Spanish", "Arabic"],
+    courseImage: "/assets/course_image.png",
+    price: 49.99,
+    oldPrice: 199.99,
+    discount: 75,
 };
- 
