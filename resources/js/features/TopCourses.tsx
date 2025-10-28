@@ -1,6 +1,6 @@
 import { courses } from '@/data/topCourses';
 
-const Rating = ({ rating, reviews }: {rating: number, reviews: number}) => {
+export const Rating = ({ rating, reviews }: {rating: number, reviews: number}) => {
   return (
     <div className="flex items-center mt-2">
       {/* Rating Stars */}
@@ -30,7 +30,7 @@ const Rating = ({ rating, reviews }: {rating: number, reviews: number}) => {
 };
 
 
-const CourseCard = ({
+export const CourseCard = ({
   image,
   title,
   author,
