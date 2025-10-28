@@ -157,7 +157,7 @@ export default function Register() {
         <CustomAuthLayout
             title="Create Your Account"
             imageSrc="/assets/register_page_side_image.png"
-            imageOnRight={true}
+            imageOnRight={false}
         >
             <RegisterForm />
         </CustomAuthLayout>
