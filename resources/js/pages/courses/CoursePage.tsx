@@ -16,6 +16,8 @@ import {
 } from '@/components/ui/accordion';
 import { syllabus } from '@/data/courseSyllabus';
 
+import { reviewsData } from '@/data/reviews';
+
 interface CoursePageProps {
     title: string;
     description: string;
@@ -174,60 +176,212 @@ export function InstructorInfo({
 export function CourseSyllabus() {
     return (
         <>
-            <h2 className="mb-4 text-2xl font-bold">Syllabus</h2>
-            <Accordion
-                type="single"
-                collapsible
-                className="w-full space-y-2 divide-y divide-gray-200 rounded-md border px-4"
-            >
-                {syllabus.map((chapter, idx) => (
-                    <AccordionItem key={idx} value={`chapter-${idx}`}>
-                        <AccordionTrigger className="flex items-center justify-between">
-                            {/* Left side: arrow + chapter title */}
-                            <div className="flex items-center gap-2">
-                                {/* <ChevronDown
+            <div className="mb-4">
+                <h2 className="mb-4 text-2xl font-bold">Syllabus</h2>
+                <Accordion
+                    type="single"
+                    collapsible
+                    className="w-full space-y-2 divide-y divide-gray-200 rounded-md border px-4"
+                >
+                    {syllabus.map((chapter, idx) => (
+                        <AccordionItem key={idx} value={`chapter-${idx}`}>
+                            <AccordionTrigger className="flex items-center justify-between">
+                                {/* Left side: arrow + chapter title */}
+                                <div className="flex items-center gap-2">
+                                    {/* <ChevronDown
                 className="h-4 w-4 transition-transform duration-200 accordion-chevron"
               /> */}
-                                <span className="font-semibold">
-                                    {chapter.chapterName}
-                                </span>
-                            </div>
-
-                            {/* Right side: total lessons & hours */}
-                            <div className="ml-auto flex items-center gap-2 text-sm text-gray-500">
-                                <span>{chapter.totalLessons} Lessons</span>
-                                <Dot className="h-2 w-2" />
-                                <span>{chapter.totalHours} Hours</span>
-                            </div>
-                        </AccordionTrigger>
-
-                        <AccordionContent className="space-y-2 pt-2 pb-2 pl-6">
-                            {chapter.lessons.map((lesson, lidx) => (
-                                <div
-                                    key={lidx}
-                                    className="flex justify-between text-sm text-gray-700"
-                                >
-                                    <span className="underline">
-                                        {lesson.lessonName}
+                                    <span className="font-semibold">
+                                        {chapter.chapterName}
                                     </span>
-                                    <span>{lesson.duration}</span>
                                 </div>
-                            ))}
-                        </AccordionContent>
-                    </AccordionItem>
-                ))}
-            </Accordion>
+
+                                {/* Right side: total lessons & hours */}
+                                <div className="ml-auto flex items-center gap-2 text-sm text-gray-500">
+                                    <span>{chapter.totalLessons} Lessons</span>
+                                    <Dot className="h-2 w-2" />
+                                    <span>{chapter.totalHours} Hours</span>
+                                </div>
+                            </AccordionTrigger>
+
+                            <AccordionContent className="space-y-2 pt-2 pb-2 pl-6">
+                                {chapter.lessons.map((lesson, lidx) => (
+                                    <div
+                                        key={lidx}
+                                        className="flex justify-between text-sm text-gray-700"
+                                    >
+                                        <span className="underline">
+                                            {lesson.lessonName}
+                                        </span>
+                                        <span>{lesson.duration}</span>
+                                    </div>
+                                ))}
+                            </AccordionContent>
+                        </AccordionItem>
+                    ))}
+                </Accordion>
+            </div>
         </>
     );
 }
 
-function Reviews() {
+interface ReviewCardProps {
+    user: string;
+    portfolioImage: string;
+    rating: number;
+    date: string;
+    text: string;
+}
+
+export function ReviewCard({
+    user,
+    portfolioImage,
+    rating,
+    date,
+    text,
+}: ReviewCardProps) {
     return (
-        <div>
-            <h2 className="mb-2 text-2xl font-bold">Reviews</h2>
-            <p className="text-gray-700">
-                This section contains reviews for the course.
-            </p>
+        <div className="flex gap-4 rounded-md border bg-white p-4">
+            {/* 1/4: User image and name side by side */}
+            <div className="flex w-1/4 items-center gap-2">
+                <img
+                    src={portfolioImage}
+                    alt={user}
+                    className="h-12 w-12 rounded-full object-cover"
+                />
+                <span className="text-sm font-bold text-black">{user}</span>
+            </div>
+
+            {/* 3/4: Review info */}
+            <div className="w-3/4">
+                <div className="flex justify-between">
+                    <div className="mb-1 flex items-center gap-1">
+                        {[...Array(5)].map((_, i) => (
+                            <svg
+                                key={i}
+                                className={`h-4 w-4 ${i < rating ? 'text-yellow-400' : 'text-gray-300'}`}
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    fillRule="evenodd"
+                                    d="M9.049 3.927a1 1 0 011.902 0l2.09 4.26 4.71.685a1 1 0 01.555 1.708l-3.4 3.309.804 4.69a1 1 0 01-1.45 1.054l-4.211-2.215-4.211 2.215a1 1 0 01-1.45-1.054l.804-4.69-3.4-3.309a1 1 0 01.555-1.708l4.71-.685 2.09-4.26a1 1 0 011.902 0z"
+                                    clipRule="evenodd"
+                                />
+                            </svg>
+                        ))}
+                        <span className="ml-1 text-sm font-bold text-black">
+                            {rating}
+                        </span>
+                    </div>
+                    <div className="mb-2 text-xs text-gray-500">
+                        Reviewed on {date}
+                    </div>
+                </div>
+                <p className="text-sm text-gray-600">{text}</p>
+            </div>
+        </div>
+    );
+}
+
+export function Reviews() {
+    const { ratingSummary, reviews } = reviewsData;
+
+    return (
+        <div className="mt-6 mb-none flex flex-col gap-6 md:flex-row">
+            {/* Left: Rating summary 1/4 */}
+            <div className="w-full rounded-md bg-white p-4 md:w-1/4">
+                <div className="mb-2 flex items-center gap-2">
+                    <div className="flex items-center text-yellow-400">
+                        {[...Array(1)].map((_, i) => (
+                            <svg
+                                key={i}
+                                className="h-5 w-5"
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    fillRule="evenodd"
+                                    d="M9.049 3.927a1 1 0 011.902 0l2.09 4.26 4.71.685a1 1 0 01.555 1.708l-3.4 3.309.804 4.69a1 1 0 01-1.45 1.054l-4.211-2.215-4.211 2.215a1 1 0 01-1.45-1.054l.804-4.69-3.4-3.309a1 1 0 01.555-1.708l4.71-.685 2.09-4.26a1 1 0 011.902 0z"
+                                    clipRule="evenodd"
+                                />
+                            </svg>
+                        ))}
+                        <span className="ml-1 text-sm font-bold text-black">
+                            {ratingSummary.averageRating}
+                        </span>
+                    </div>
+                </div>
+                <div className="mb-4 text-sm text-gray-500">
+                    {ratingSummary.totalRatings} ratings
+                </div>
+
+                {/* Breakdown */}
+                <div className="space-y-2">
+                    {ratingSummary.breakdown.map((b, idx) => (
+                        <div
+                            key={idx}
+                            className="flex items-center justify-between"
+                        >
+                            <div className="flex items-center gap-1">
+                                {/* Yellow stars first */}
+                                {[...Array(b.stars)].map((_, i) => (
+                                    <svg
+                                        key={i}
+                                        className="h-4 w-4 text-yellow-400"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="currentColor"
+                                        viewBox="0 0 20 20"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            fillRule="evenodd"
+                                            d="M9.049 3.927a1 1 0 011.902 0l2.09 4.26 4.71.685a1 1 0 01.555 1.708l-3.4 3.309.804 4.69a1 1 0 01-1.45 1.054l-4.211-2.215-4.211 2.215a1 1 0 01-1.45-1.054l.804-4.69-3.4-3.309a1 1 0 01.555-1.708l4.71-.685 2.09-4.26a1 1 0 011.902 0z"
+                                            clipRule="evenodd"
+                                        />
+                                    </svg>
+                                ))}
+                                {[...Array(5 - b.stars)].map((_, i) => (
+                                    <svg
+                                        key={i}
+                                        className="h-4 w-4 text-gray-300"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="currentColor"
+                                        viewBox="0 0 20 20"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            fillRule="evenodd"
+                                            d="M9.049 3.927a1 1 0 011.902 0l2.09 4.26 4.71.685a1 1 0 01.555 1.708l-3.4 3.309.804 4.69a1 1 0 01-1.45 1.054l-4.211-2.215-4.211 2.215a1 1 0 01-1.45-1.054l.804-4.69-3.4-3.309a1 1 0 01.555-1.708l4.71-.685 2.09-4.26a1 1 0 011.902 0z"
+                                            clipRule="evenodd"
+                                        />
+                                    </svg>
+                                ))}
+                            </div>
+                            <span className="text-sm text-gray-500">
+                                {b.percent}%
+                            </span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Right: Review cards 3/4 */}
+            <div className="flex w-full flex-col gap-4 md:w-3/4">
+                {reviews.map((r, idx) => (
+                    <ReviewCard key={idx} {...r} />
+                ))}
+
+                <div className="mt-4 flex justify-start">
+                    <button className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm hover:bg-gray-50">
+                        View More Reviews
+                    </button>
+                </div>
+            </div>
         </div>
     );
 }
@@ -317,7 +471,7 @@ function CourseInfo() {
             <div ref={syllabusRef} className="mb-10 border-b-1">
                 <CourseSyllabus />
             </div>
-            <div ref={reviewsRef} className="mb-10 border-b-1">
+            <div ref={reviewsRef} className="mb-10 border-b-0">
                 <Reviews />
             </div>
         </div>
