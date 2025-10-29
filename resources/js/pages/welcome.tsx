@@ -11,11 +11,20 @@ import WhatOurCustomersSay from '@/features/WhatOurCustomersSay';
 import BecomeAnInstructor from '@/features/BecomeAnInstructor';
 import TransformYourLifeThroughYourEducation from '@/features/TransformYourLifeThroughYourEducation';
 import Footer from '@/features/Footer';
+import { Category as CategoryType, Instructor as InstructorType, Course as CourseType, Statistic as StatisticType } from '@/types/category';
 
 export default function Welcome({
     canRegister = true,
+    stats = [],
+    topCategories = [],
+    topInstructors = [],
+    topCourses = [],
 }: {
     canRegister?: boolean;
+    stats: StatisticType[];
+    topCategories: CategoryType[];
+    topInstructors: InstructorType[];
+    topCourses: CourseType[];
 }) {
     const { auth } = usePage<SharedData>().props;
 
@@ -30,10 +39,10 @@ export default function Welcome({
             </Head>
             <Navbar />
             <Slider />
-            <Statistics />
-            <TopCategories />
-            <TopCourses />
-            <TopInstructors />
+            <Statistics stats={stats} />
+            <TopCategories categories={topCategories} />
+            <TopCourses courses={topCourses} />
+            <TopInstructors instructors={topInstructors} />
             <WhatOurCustomersSay />
             <BecomeAnInstructor />
             <TransformYourLifeThroughYourEducation />

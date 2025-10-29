@@ -1,4 +1,6 @@
-import { courses } from '@/data/topCourses';
+// import { courses } from '@/data/topCourses';
+import { Coursee as CourseType } from '@/types/category';
+
 
 export const Rating = ({ rating, reviews, hideReviewsCount }: {rating: number, reviews: number, hideReviewsCount: boolean}) => {
   return (
@@ -80,7 +82,7 @@ export const CourseCard = ({
   );
 };
 
-function TopCourses() {
+function TopCourses({ courses = [] }: { courses: CourseType[] }) {
   return (
     <div className="bg-white px-6 py-10">
       {/* Header section */}

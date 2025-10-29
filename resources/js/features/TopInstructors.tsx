@@ -1,5 +1,6 @@
-import { instructors } from '@/data/topInstructors';
+// import { instructors } from '@/data/topInstructors';
 import { cn } from '@/lib/utils'; 
+import { Instructor as InstructorType } from '@/types/category';
 
 // Instructor Card
 const InstructorCard = ({
@@ -70,9 +71,10 @@ const InstructorCard = ({
 
 interface TopInstructorsProps {
   className?: string;
+  instructors: InstructorType[];
 }
 
-function TopInstructors({ className }: TopInstructorsProps) {
+function TopInstructors({ className, instructors }: TopInstructorsProps) {
   return (
     <div className={cn('bg-white px-6 py-10', className)}>
       {/* Header section */}

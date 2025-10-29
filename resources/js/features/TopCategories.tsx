@@ -1,6 +1,7 @@
-import { categories } from '@/data/topCategories';
+// import { categories } from '@/data/topCategories';
+import { Category as CategoryType } from '@/types/category';
 
-function TopCategories() {
+function TopCategories({ categories = [] }: { categories: CategoryType[] }) {
     return (
         <div className="bg-white px-6 py-10">
             {/* Main container with white background */}
@@ -28,9 +29,9 @@ function TopCategories() {
                             />
                         </div>
 
-                        {/* Title */}
+                        {/* Name */}
                         <h3 className="text-lg font-semibold text-gray-800">
-                            {category.title}
+                            {category.name}
                         </h3>
 
                         {/* Courses */}

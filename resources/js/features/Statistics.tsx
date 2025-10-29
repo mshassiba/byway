@@ -1,8 +1,9 @@
 import React from "react";
-import { stats } from "@/data/statistics";
+// import { stats } from "@/data/statistics";
 import CountUp from "react-countup";
+import { Statistic as StatisticType } from "@/types/customTypes";
 
-function Statistics() {
+function Statistics({ stats }: { stats: StatisticType[] }) {
   return (
     <div className="bg-[#F8FAFC] border border-none my-10 p-8 relative">
       <div className="flex justify-between relative">
