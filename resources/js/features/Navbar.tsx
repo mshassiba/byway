@@ -1,24 +1,33 @@
 import BywayLogo from '@/assets/logo.svg';
 import { Search, ShoppingCart } from 'lucide-react'; // or replace with your own SVG
+import { dashboard, login, register } from '@/routes';
+import { Head, Link, usePage } from '@inertiajs/react';
+import { type SharedData } from '@/types';
 
 function RegisterButton() {
   return (
-    <button className="group relative inline-flex h-12 items-center justify-center overflow-hidden px-4 font-medium text-neutral-200 transition active:scale-110 bg-[#334155]">
+    <Link
+      href={register()}
+      className="group relative inline-flex h-12 items-center justify-center overflow-hidden px-4 font-medium text-neutral-200 transition active:scale-110 bg-[#334155]"
+    >
       <span className="relative z-10">Register</span>
 
       {/* Hover sliding effect */}
       <div className="absolute inset-0 flex h-full w-full [transform:skew(-12deg)_translateX(-100%)] justify-center transition-transform duration-1000 group-hover:[transform:skew(-12deg)_translateX(100%)]">
         <div className="relative h-full w-6 bg-white/20"></div>
       </div>
-    </button>
+    </Link>
   );
 }
 
 function LoginButton() {
   return (
-    <button className="relative h-12 overflow-hidden border border-[#334155] bg-transparent px-6 text-[#334155] before:absolute before:bottom-0 before:left-0 before:block before:h-full before:w-full before:-translate-x-full before:bg-[#334155]/20 before:transition-transform hover:before:translate-x-0 transition">
+    <Link
+      href={login()}
+      className="relative h-12 overflow-hidden border border-[#334155] bg-transparent px-6 text-[#334155] before:absolute before:bottom-0 before:left-0 before:block before:h-full before:w-full before:-translate-x-full before:bg-[#334155]/20 before:transition-transform hover:before:translate-x-0 transition flex items-center justify-center"
+    >
       <span className="relative">Login</span>
-    </button>
+    </Link>
   );
 }
 
@@ -51,6 +60,8 @@ function SearchInput() {
 }
 
 function Navbar({ className }: { className?: string }) {
+    const { auth } = usePage<SharedData>().props;
+
     return (
         <header className={`w-full bg-white px-6 py-3 ${className || ''}`}>
             <div className="mx-auto flex max-w-7xl items-center justify-between space-x-4">
@@ -80,9 +91,20 @@ function Navbar({ className }: { className?: string }) {
 
                 {/* Right: Links + Buttons */}
                 <div className="flex items-center space-x-4">
-                    <ShoppingCartButton />
-                    <LoginButton />
-                    <RegisterButton />
+                    {auth.user ? (
+                            <Link
+                                href={dashboard()}
+                                className="inline-block rounded-sm border border-[#19140035] px-5 py-1.5 text-sm leading-normal text-[#1b1b18] hover:border-[#1915014a] dark:border-[#3E3E3A] dark:text-[#EDEDEC] dark:hover:border-[#62605b]"
+                            >
+                                Dashboard
+                            </Link>
+                        ) : (
+                            <>
+                                <ShoppingCartButton />
+                                <LoginButton />
+                                <RegisterButton />
+                            </>
+                        )}
                 </div>
             </div>
         </header>
